@@ -1,0 +1,20 @@
+# 运行时数据（数据库、上传文件、备份）
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# PyInstaller
+build/
+dist/
+
+# Tailwind standalone CLI（按 README 单独下载）
+scripts/bin/
+
+# 设计稿交接包（不属于代码库）
+MPTV PMS-handoff/
+
+# 测试
+.pytest_cache/

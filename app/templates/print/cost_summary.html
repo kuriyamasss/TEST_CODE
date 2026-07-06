@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>成本汇总 - {{ project.name }}</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px;
+      color: #1f2328;
+    }
+    h1 { font-size: 20px; border-bottom: 2px solid #333; padding-bottom: 8px; }
+    h2 { font-size: 15px; margin-top: 24px; border-left: 4px solid #3b82f6; padding-left: 8px; }
+    table { border-collapse: collapse; width: 100%; font-size: 12px; }
+    th, td { border: 1px solid #999; padding: 5px 8px; text-align: left; }
+    th { background: #eef2f8; }
+    td.num, th.num { text-align: right; }
+    .total { font-weight: bold; background: #f7f9fc; }
+    .grand { font-size: 16px; font-weight: bold; margin-top: 20px; }
+    .toolbar { text-align: right; margin-bottom: 12px; }
+    .toolbar button {
+      padding: 6px 18px; font-size: 14px; cursor: pointer;
+      background: #3b82f6; color: #fff; border: none; border-radius: 4px;
+    }
+    @media print {
+      .toolbar { display: none; }
+      body { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">打印 / 另存为 PDF</button>
+  </div>
+
+  <h1>{{ project.name }} — 成本汇总（{{ period }}）</h1>
+
+  <h2>汇总</h2>
+  <table>
+    <tr><th>类型</th><th class="num">单据数</th><th class="num">金额(USD)</th><th class="num">金额(VND)</th></tr>
+    {% for row in summary.by_type %}
+    <tr>
+      <td>{{ type_labels[row.entry_type] }}</td>
+      <td class="num">{{ row.count }}</td>
+      <td class="num">{{ row.usd_fmt }}</td>
+      <td class="num">{{ row.vnd_fmt }}</td>
+    </tr>
+    {% endfor %}
+    <tr class="total"><td>合计</td><td></td><td class="num">{{ summary.total_usd_fmt }}</td><td class="num">{{ summary.total_vnd_fmt }}</td></tr>
+  </table>
+
+  {% if trial_entries %}
+  <h2>试模明细</h2>
+  <table>
+    <tr><th>日期</th><th>机台</th><th class="num">时长(h)</th><th class="num">人工数</th><th>消耗原料</th><th class="num">金额</th><th>说明</th></tr>
+    {% for e in trial_entries %}
+    <tr>
+      <td>{{ e.entry_date }}</td><td>{{ e.resource_name }}</td>
+      <td class="num">{{ e.duration_hours }}</td><td class="num">{{ e.labor_count }}</td>
+      <td>{{ e.materials_text }}</td>
+      <td class="num">{{ e.amount_fmt }}</td><td>{{ e.description }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  {% if line_entries %}
+  <h2>印刷/喷漆明细</h2>
+  <table>
+    <tr><th>日期</th><th>线体位置</th><th class="num">时长(h)</th><th class="num">人工数</th><th>消耗原料</th><th class="num">金额</th><th>说明</th></tr>
+    {% for e in line_entries %}
+    <tr>
+      <td>{{ e.entry_date }}</td><td>{{ e.resource_name }}</td>
+      <td class="num">{{ e.duration_hours }}</td><td class="num">{{ e.labor_count }}</td>
+      <td>{{ e.materials_text }}</td>
+      <td class="num">{{ e.amount_fmt }}</td><td>{{ e.description }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  {% if purchase_entries %}
+  <h2>采购明细</h2>
+  <table>
+    <tr><th>日期</th><th>材料</th><th class="num">金额</th><th>说明</th></tr>
+    {% for e in purchase_entries %}
+    <tr>
+      <td>{{ e.entry_date }}</td><td>{{ e.materials_text }}</td>
+      <td class="num">{{ e.amount_fmt }}</td><td>{{ e.description }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  {% if sample_entries %}
+  <h2>送样台账</h2>
+  <table>
+    <tr><th>日期</th><th>品类</th><th class="num">数量</th><th>去向</th><th class="num">金额</th><th>说明</th></tr>
+    {% for e in sample_entries %}
+    <tr>
+      <td>{{ e.entry_date }}</td><td>{{ e.sample_category }}</td>
+      <td class="num">{{ e.sample_qty }}</td><td>{{ e.sample_target }}</td>
+      <td class="num">{{ e.amount_fmt }}</td><td>{{ e.description }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  {% if other_entries %}
+  <h2>其他</h2>
+  <table>
+    <tr><th>日期</th><th class="num">金额</th><th>说明</th></tr>
+    {% for e in other_entries %}
+    <tr><td>{{ e.entry_date }}</td><td class="num">{{ e.amount_fmt }}</td><td>{{ e.description }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <p class="grand">项目总成本：{{ summary.total_usd_fmt }} ｜ {{ summary.total_vnd_fmt }}</p>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPTV 项目管理系统</title>
+  <link rel="stylesheet" href="/static/vendor/tailwind.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+  <div id="app"></div>
+
+  <!-- vendor：顺序不可变（Vue → Router → 其余） -->
+  <script src="/static/vendor/vue.global.prod.js"></script>
+  <script src="/static/vendor/vue-router.global.prod.js"></script>
+  <script src="/static/vendor/dayjs.min.js"></script>
+  <script src="/static/vendor/dayjs.zh-cn.js"></script>
+  <script src="/static/vendor/dayjs.vi.js"></script>
+  <script src="/static/vendor/dayjs.isoWeek.js"></script>
+  <script src="/static/vendor/marked.min.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+
+  <!-- app：基础设施 → 组件/视图 → 入口 -->
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/icons.js"></script>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/store.js"></script>
+  <script src="/static/js/views/Dashboard.js"></script>
+  <script src="/static/js/views/Archives.js"></script>
+  <script src="/static/js/views/FilesPage.js"></script>
+  <script src="/static/js/views/GanttView.js"></script>
+  <script src="/static/js/views/TableView.js"></script>
+  <script src="/static/js/views/CostsView.js"></script>
+  <script src="/static/js/views/NotesView.js"></script>
+  <script src="/static/js/views/ProjectBoard.js"></script>
+  <script src="/static/js/views/WeeklyReport.js"></script>
+  <script src="/static/js/views/Settings.js"></script>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>周报 {{ report.week_start }}</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 24px;
+      color: #1f2328;
+      line-height: 1.7;
+    }
+    h1 { font-size: 22px; border-bottom: 2px solid #333; padding-bottom: 8px; }
+    h2 { font-size: 16px; margin-top: 20px; border-left: 4px solid #409eff; padding-left: 8px; }
+    ul { padding-left: 20px; }
+    .toolbar { text-align: right; margin-bottom: 12px; }
+    .toolbar button {
+      padding: 6px 18px; font-size: 14px; cursor: pointer;
+      background: #409eff; color: #fff; border: none; border-radius: 4px;
+    }
+    @media print {
+      .toolbar { display: none; }
+      body { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button onclick="window.print()">打印 / 另存为 PDF</button>
+  </div>
+  <div id="content"></div>
+
+  <script src="/static/vendor/marked.min.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script>
+    const md = {{ report.content_md | tojson }};
+    document.getElementById("content").innerHTML = DOMPurify.sanitize(marked.parse(md));
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── 设计稿全局样式 ── */
+* { -webkit-font-smoothing: antialiased; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; margin: 0; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+.dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes toastIn { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+.modal-anim { animation: fadeUp .15s ease-out both; }
+.toast-anim { animation: toastIn .2s ease-out both; }
+
+/* Markdown 预览（笔记/周报） */
+.md-preview h1 { font-size: 1.4rem; font-weight: 700; margin: .8em 0 .4em; }
+.md-preview h2 { font-size: 1.15rem; font-weight: 700; margin: .8em 0 .4em; border-left: 3px solid #3b82f6; padding-left: .5rem; }
+.md-preview h3 { font-size: 1rem; font-weight: 600; margin: .6em 0 .3em; }
+.md-preview p { margin: .4em 0; }
+.md-preview ul, .md-preview ol { padding-left: 1.4em; margin: .4em 0; list-style: disc; }
+.md-preview ol { list-style: decimal; }
+.md-preview code { background: rgba(148,163,184,.15); padding: 1px 4px; border-radius: 3px; font-size: .85em; }
+.md-preview pre { background: rgba(148,163,184,.15); padding: 8px 10px; border-radius: 6px; overflow-x: auto; }
+.md-preview blockquote { border-left: 3px solid #cbd5e1; margin: .5em 0; padding-left: .8em; color: #64748b; }
+.md-preview table { border-collapse: collapse; margin: .5em 0; }
+.md-preview th, .md-preview td { border: 1px solid #cbd5e1; padding: 3px 10px; }
+.md-preview img { max-width: 100%; }
+
+/* Excel 预览表格（SheetJS sheet_to_html 输出） */
+.sheet-preview table { border-collapse: collapse; font-size: 12px; }
+.sheet-preview td { border: 1px solid #d1d5db; padding: 3px 10px; min-width: 60px; white-space: nowrap; }
+.dark .sheet-preview td { border-color: #4b5563; }
+.sheet-preview tr:first-child td { background: rgba(148, 163, 184, .15); font-weight: 600; }
